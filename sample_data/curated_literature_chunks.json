@@ -1,0 +1,56 @@
+[
+  {
+    "chunk_id": "LIT-001",
+    "document_scope": "external",
+    "source_label": "MPCVD Literature Excerpt A",
+    "title": "High-pressure MPCVD operating window",
+    "doi": "10.0000/synthetic-mpcvd-001",
+    "text": "Stable single-crystal diamond homoepitaxy in 2.45 GHz MPCVD reactors has been reported across a high-pressure operating window of 180 to 300 Torr when thermal management keeps substrate temperature controlled and gas flow variance low.",
+    "content_sha256": "e03e42b06332d4014b330c4d6f124be95c71964d59dd61b38df6730e036678ce"
+  },
+  {
+    "chunk_id": "LIT-002",
+    "document_scope": "external",
+    "source_label": "MPCVD Literature Excerpt B",
+    "title": "Coupled temperature and nitrogen effects",
+    "doi": "10.0000/synthetic-mpcvd-002",
+    "text": "Between 800 and 950 C with 75 to 200 ppm nitrogen addition, growth rate increases relative to nominally undoped baselines, while surface morphology transitions depend strongly on substrate miscut and local reactor geometry rather than nitrogen alone.",
+    "content_sha256": "fae5b56521bdfb72064d3904dda133e9b92897000c4660c97ad969e2b9c5c7b9"
+  },
+  {
+    "chunk_id": "LIT-003",
+    "document_scope": "external",
+    "source_label": "MPCVD Literature Excerpt C",
+    "title": "Step-flow morphology on small substrates",
+    "doi": "10.0000/synthetic-mpcvd-003",
+    "text": "Observed macro-step heights reach 120 nm on a 3.5 x 3.5 mm2 homoepitaxial diamond substrate under standard low-defect deposition conditions. The reported experiment does not claim lateral area expansion or dimensions exceeding 8 mm.",
+    "content_sha256": "3ff1c4a06564466e6eea3c4c3ce75cbdc1027b501019a5b633ebc8808263ea18"
+  },
+  {
+    "chunk_id": "LIT-004",
+    "document_scope": "external",
+    "source_label": "MPCVD Literature Excerpt D",
+    "title": "Substrate holder geometry and thick growth",
+    "doi": "10.0000/synthetic-mpcvd-004",
+    "text": "Pocket and recessed holder geometries reshape plasma edge electric fields, mitigating polycrystalline rim formation and supporting thicker one-step single-crystal diamond growth compared with flat exposed-edge holders.",
+    "content_sha256": "c3cfa01375ddeba3197d04e5622572978f6a3675f48757ee5fcc34860dac32f1"
+  },
+  {
+    "chunk_id": "LIT-005",
+    "document_scope": "external",
+    "source_label": "MPCVD Literature Excerpt E",
+    "title": "Frequency and discharge scaling in MPCVD",
+    "doi": "10.0000/synthetic-mpcvd-005",
+    "text": "915 MHz microwave CVD reactors operate with larger plasma discharge volumes and lower power densities than 2.45 GHz systems; direct parameter transfer across reactor frequencies requires accounting for pressure-scale and thermal-footprint differences.",
+    "content_sha256": "11b90dc7385a1a833dbc4ad5b989da841e2706ce4877c3253f249de1ccbde2c8"
+  },
+  {
+    "chunk_id": "DOC-001",
+    "document_scope": "internal",
+    "source_label": "Internal Process Note 1",
+    "title": "Internal reflected power monitoring SOP",
+    "doi": "",
+    "text": "Elevated reflected microwave power and rising pressure standard deviation correlate with plasma mismatch and edge twinning in historical runs; impedance tuning and chamber pressure logs should be reviewed before attributing defects to chemistry.",
+    "content_sha256": "e851daf2404e37fa7368e7ef120924ba6446f423d243130bf07f265a1e4e6ece"
+  }
+]

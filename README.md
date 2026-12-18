@@ -35,10 +35,14 @@
 +-- app/                        # FastAPI application layer
 +-- harness/                    # Evaluation harness
 |   +-- cvd_diamond_question_set.json              # 50 evaluation questions
-|   +-- claim_verification_gold_labels.csv         # 500 atomic claims with gold labels
-|   +-- build_verifier_v3_stress_balanced.py       # Fixture construction script
-|   +-- build_cvd_synthesis_actual_verifier_corpus.py  # Corpus builder
-+-- evaluation/                 # Anonymised scientist evaluation scores
+|   +-- claim_verification_gold_labels.csv         # 1,203 adjudicated unconstrained claims (43 answers)
+|   +-- build_verifier_v3_stress_balanced.py       # Development stress-fixture template (requires non-public helper; see ESI S2)
+|   +-- build_cvd_synthesis_actual_verifier_corpus.py  # Corpus builder template (requires non-public local audit JSONL)
++-- sample_data/                # Publication-safe synthetic sample & curation pipeline
+|   +-- sample_experiment_records_raw.csv          # 16 synthetic MPCVD reactor-run records
+|   +-- sample_literature_chunks_raw.json          # 10 synthetic literature/internal chunks
+|   +-- curate_sample_data.py                      # Executable curation pipeline + JSON audit
++-- evaluation/                 # Anonymised co-author scientist evaluation scores
 |   +-- scientist_scores_grader_A.csv
 |   +-- scientist_scores_grader_B.csv
 +-- figures/                    # Publication figures (600 DPI TIFF, B&W/greyscale)
@@ -48,9 +52,12 @@
 |   +-- figure_4.tiff           # System ablation chart (verifier + retry)
 |   +-- figure_5.tiff           # Atomic-claim accuracy by gold label
 |   +-- figure_6.tiff           # Score distribution (scientist evaluation)
-+-- compute_statistics.py       # Reproduce all reported statistics (Table 3)
-+-- demo_reasoning.py           # Standalone demo (no API keys required)
-+-- requirements.txt            # Python dependencies
+|   +-- figure_7.tiff           # Worked end-to-end MPCVD example
++-- compute_statistics.py       # Reproduce Table 3, baselines (Tables 1-2), and 1,203-claim stats
++-- run_sample_pipeline.py      # End-to-end sample pipeline over curated synthetic data
++-- demo_reasoning.py           # Deterministic contract smoke test (no API keys required)
++-- requirements.txt            # Python dependency constraints
++-- requirements-lock.txt       # Pinned Python 3.12 dependency versions
 +-- .env.example                # Required environment variables
 +-- CITATION.cff                # Software citation metadata
 +-- .zenodo.json                # Zenodo archive metadata
@@ -58,11 +65,13 @@
 +-- README.md                   # This file
 ```
 
-`tools/` and `storage/` provide the public interface for the production
-infrastructure (LanceDB, BigQuery, GCS, Voyage embeddings, cross-encoder
-reranker).  They are included so that all imports resolve and the full
-pipeline can be read end-to-end; the deployed implementations require
-access to the cloud environment.
+`tools/embedder/embedder.py` wraps the live Voyage AI API (`voyage-4`, lazy-initialised
+when `VOYAGE_API_KEY` is provided so offline unit tests need no credentials). The
+remaining `tools/` and `storage/` modules provide the public interface for the
+production cloud infrastructure (LanceDB, BigQuery, GCS, cross-encoder reranker)
+so that all imports resolve and the full pipeline can be read end-to-end.
+The two `harness/build_*.py` scripts are included as reference templates and
+require non-public internal audit inputs.
 
 ## Released Materials
 
@@ -70,10 +79,11 @@ access to the cloud environment.
 |:---------|:------------|
 | Pipeline source code | Complete 6-stage architecture: intent classification, structured retrieval with deterministic guardrails, literature retrieval with reciprocal-rank fusion, evidence-grounded synthesis, proposition-level claim verification, and feedback-guided retry |
 | CVD diamond question set | 50 questions across 3 complexity buckets (B1: database lookup, B2: database + literature, R: research hypothesis) |
-| Claim verification fixtures | 500 atomic claims with gold labels (supported/unsupported/contradicted) derived from genuine model outputs |
-| Scientist evaluation scores | 100 anonymised ratings from 2 independent domain scientists on groundedness, correctness, and scientific rigor (5-point Likert scales) |
-| Scoring scripts | Reproduce all Wilson CIs, means, SDs, inter-rater agreement, and bucket breakdowns reported in the paper |
-| Publication figures | All 6 paper figures at 600 DPI TIFF (B&W/greyscale) with SHA-256 integrity hashes |
+| Adjudicated unconstrained claims | 1,203 adjudicated atomic claims across 43 unconstrained synthesis answers (`1,070` supported, `132` unsupported, `1` contradicted) in `harness/claim_verification_gold_labels.csv` |
+| Synthetic sample & curation pipeline | 16 raw synthetic MPCVD records, 10 raw chunks, executable `sample_data/curate_sample_data.py` with JSON audit, and `run_sample_pipeline.py` exercising `agent/` contracts |
+| Scientist evaluation scores | 100 anonymised ratings from 2 co-author domain scientists scoring independently of one another on groundedness, correctness, and scientific rigor (5-point Likert scales) |
+| Scoring scripts | Reproduce Table 3 Wilson CIs, means/SDs, inter-rater agreement, bucket breakdowns, Tables 1–2 always-intervene baselines, and unconstrained 1,203-claim statistics |
+| Publication figures | All 7 paper figures at 600 DPI TIFF (B&W/greyscale) with SHA-256 integrity hashes |
 
 ## Not Included (Proprietary)
 
@@ -84,21 +94,27 @@ The structured experimental database (BigQuery table of MPCVD reactor runs) cont
 Everything below runs offline with no API keys or cloud access.
 
 ```bash
-# 1. Set up environment
+# 1. Set up environment (exact pinned versions in requirements-lock.txt)
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements-lock.txt
 
-# 2. Run the deterministic reasoning demo (no API keys needed)
+# 2. Run the deterministic contract smoke test (no API keys needed)
 python demo_reasoning.py
 #    → builds an EvidencePacket, synthesises an answer, runs citation
 #      checks, extracts claims, and formats a verifier payload
 
-# 3. Run the test suite (122 unit tests)
+# 3. Run the synthetic data curation pipeline + end-to-end sample pipeline
+python sample_data/curate_sample_data.py
+python run_sample_pipeline.py
+#    → cleans sample records/chunks with JSON audit, then runs real agent/
+#      contracts (verify_answer, feedback, retry, terminal synthesis)
+
+# 4. Run the test suite (122 unit tests)
 python -m pytest agent/ app/ -q
 
-# 4. Reproduce all paper statistics (Table 3, Section 4.4)
+# 5. Reproduce all paper statistics (Tables 1-3 & unconstrained 1,203 claims)
 python compute_statistics.py
-#    → Wilson CIs, means/SDs, inter-rater agreement, bucket breakdowns
+#    → Wilson CIs, means/SDs, inter-rater agreement, bucket breakdowns, baselines
 ```
 
 `demo_reasoning.py` exercises the core data contracts end-to-end without
@@ -120,7 +136,7 @@ No changes to pipeline code are required.
 ## Dependencies
 
 - Python 3.12+
-- Anthropic API (Claude Sonnet 4, Claude Haiku 4.5)
+- Anthropic API (Claude Sonnet 4.6, Claude Haiku 4.5)
 - Voyage AI API (voyage-4 embeddings)
 - LanceDB (vector store)
 - LangGraph (agent orchestration)
@@ -130,8 +146,8 @@ No changes to pipeline code are required.
 
 | Component | Model | Provider |
 |:----------|:------|:---------|
-| Intent classification | Claude Sonnet 4 (claude-sonnet-4-6) | Anthropic |
-| Evidence synthesis | Claude Sonnet 4 (claude-sonnet-4-6) | Anthropic |
+| Intent classification | Claude Sonnet 4.6 (claude-sonnet-4-6) | Anthropic |
+| Evidence synthesis | Claude Sonnet 4.6 (claude-sonnet-4-6) | Anthropic |
 | Claim verification | Claude Haiku 4.5 (claude-haiku-4-5-20251001) | Anthropic |
 | Dense embeddings | voyage-4 | Voyage AI |
 | Reranker | bge-reranker-base | BAAI |

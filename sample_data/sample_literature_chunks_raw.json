@@ -1,0 +1,82 @@
+[
+  {
+    "chunk_id": "LIT-001",
+    "document_scope": "external",
+    "source_label": "MPCVD Literature Excerpt A",
+    "title": "High-pressure MPCVD operating window",
+    "doi": "10.0000/synthetic-mpcvd-001",
+    "text": "Stable single-crystal diamond homoepitaxy in 2.45 GHz MPCVD reactors has been reported across a high-pressure operating window of 180 to 300 Torr when thermal management keeps substrate temperature controlled and gas flow variance low."
+  },
+  {
+    "chunk_id": "LIT-002",
+    "document_scope": "external",
+    "source_label": "MPCVD Literature Excerpt B",
+    "title": "Coupled temperature and nitrogen effects",
+    "doi": "10.0000/synthetic-mpcvd-002",
+    "text": "Between 800 and 950 C with 75 to 200 ppm nitrogen addition, growth rate increases relative to nominally undoped baselines, while surface morphology transitions depend strongly on substrate miscut and local reactor geometry rather than nitrogen alone."
+  },
+  {
+    "chunk_id": "LIT-003",
+    "document_scope": "external",
+    "source_label": "MPCVD Literature Excerpt C",
+    "title": "Step-flow morphology on small substrates",
+    "doi": "10.0000/synthetic-mpcvd-003",
+    "text": "Observed macro-step heights reach 120 nm on a 3.5 x 3.5 mm2 homoepitaxial diamond substrate under standard low-defect deposition conditions. The reported experiment does not claim lateral area expansion or dimensions exceeding 8 mm."
+  },
+  {
+    "chunk_id": "LIT-004",
+    "document_scope": "external",
+    "source_label": "MPCVD Literature Excerpt D",
+    "title": "Substrate holder geometry and thick growth",
+    "doi": "10.0000/synthetic-mpcvd-004",
+    "text": "Pocket and recessed holder geometries reshape plasma edge electric fields, mitigating polycrystalline rim formation and supporting thicker one-step single-crystal diamond growth compared with flat exposed-edge holders."
+  },
+  {
+    "chunk_id": "LIT-005",
+    "document_scope": "external",
+    "source_label": "MPCVD Literature Excerpt E",
+    "title": "Frequency and discharge scaling in MPCVD",
+    "doi": "10.0000/synthetic-mpcvd-005",
+    "text": "915 MHz microwave CVD reactors operate with larger plasma discharge volumes and lower power densities than 2.45 GHz systems; direct parameter transfer across reactor frequencies requires accounting for pressure-scale and thermal-footprint differences."
+  },
+  {
+    "chunk_id": "DOC-001",
+    "document_scope": "internal",
+    "source_label": "Internal Process Note 1",
+    "title": "Internal reflected power monitoring SOP",
+    "doi": "",
+    "text": "Elevated reflected microwave power and rising pressure standard deviation correlate with plasma mismatch and edge twinning in historical runs; impedance tuning and chamber pressure logs should be reviewed before attributing defects to chemistry."
+  },
+  {
+    "chunk_id": "LIT-001-DUP",
+    "document_scope": "external",
+    "source_label": "MPCVD Literature Excerpt A (duplicate)",
+    "title": "High-pressure MPCVD operating window (duplicate)",
+    "doi": "10.0000/synthetic-mpcvd-001",
+    "text": "Stable single-crystal diamond homoepitaxy in 2.45 GHz MPCVD reactors has been reported across a high-pressure operating window of 180 to 300 Torr when thermal management keeps substrate temperature controlled and gas flow variance low."
+  },
+  {
+    "chunk_id": "DOC-001-XCONFLICT",
+    "document_scope": "external",
+    "source_label": "Internal Process Note 1 (misclassified scope)",
+    "title": "Cross-scope duplicate copy",
+    "doi": "",
+    "text": "Elevated reflected microwave power and rising pressure standard deviation correlate with plasma mismatch and edge twinning in historical runs; impedance tuning and chamber pressure logs should be reviewed before attributing defects to chemistry."
+  },
+  {
+    "chunk_id": "BOILER-001",
+    "document_scope": "external",
+    "source_label": "Page Footer",
+    "title": "Footer",
+    "doi": "",
+    "text": "Copyright 2026 All Rights Reserved."
+  },
+  {
+    "chunk_id": "BOILER-002",
+    "document_scope": "external",
+    "source_label": "Page Header",
+    "title": "Header",
+    "doi": "",
+    "text": "Page 1 of 12 — Preprint"
+  }
+]

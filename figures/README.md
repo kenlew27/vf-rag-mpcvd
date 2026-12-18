@@ -15,10 +15,11 @@ All figures are 600 DPI TIFF, B&W/greyscale.
 | `figure_4.tiff` | System ablation: verifier + retry contributions | §4.2 |
 | `figure_5.tiff` | Atomic-claim action accuracy by gold-label status | §4.2 |
 | `figure_6.tiff` | Score distribution across three evaluation dimensions | §4.4 |
+| `figure_7.tiff` | Worked end-to-end MPCVD example (verification & retry) | §4.4 |
 
 ## SHA-256 Integrity Hashes
 
-Generated: 2026-09-25 (TIFF 600 DPI versions)
+Generated: 2026-09-25 (Figs. 1–6) and 2026-12-18 (Fig. 7), TIFF 600 DPI versions
 
 | File | SHA-256 |
 |:-----|:--------|
@@ -28,6 +29,7 @@ Generated: 2026-09-25 (TIFF 600 DPI versions)
 | `figure_4.tiff` | `21a314fb0569a395f57e40ceb02e1ba037f760791b54a3fd25c1bb7ee2ec996f` |
 | `figure_5.tiff` | `ccbe50c4bfcaf63c24c831f8e52daf1ceb5ce81fe149c374b53c4473494a471e` |
 | `figure_6.tiff` | `a0b45ef8655520c344b96a7f23a4fb2421ed0dc647035bc2c8594f52542e468d` |
+| `figure_7.tiff` | `28a3dd4fd3c7cfe26cc15289bc101c00c1316c554ee202cd30ba2e66fd5eb178` |
 
 Verify integrity with:
 

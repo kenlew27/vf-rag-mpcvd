@@ -1,11 +1,7 @@
-"""
-demo_reasoning.py — barebones proof the reasoning pipeline works.
+"""Deterministic contract smoke test for the reasoning pipeline (no API keys).
 
-No API key, no BigQuery, no LangGraph. Runs the deterministic layers end-to-end:
-  EvidencePacket → SynthesisOutput → FinalAnswer → CitationCheck → verifier input
-
-Run with:
-    python demo_reasoning.py
+Runs EvidencePacket -> SynthesisOutput -> FinalAnswer -> CitationCheck -> verifier payload.
+For the full curated-sample run, see run_sample_pipeline.py.
 """
 
 from agent.schemas import (
@@ -23,7 +19,7 @@ from agent.schemas import (
 )
 from agent.request_plan import KnowledgeSource, RequestStatus, RequestTask
 
-# 1. Build a fake evidence packet
+# 1. Build a sample evidence packet
 minter = EvidenceIdMinter()
 items = [
     EvidenceItem(
@@ -54,7 +50,7 @@ packet = EvidencePacket(
 
 print(f"Packet: {len(packet.items)} items | hash: {packet.packet_hash()[:20]}...")
 
-# 2. Fake synthesis output (what Claude would return)
+# 2. Sample synthesis output
 synthesis = SynthesisOutput(
     answer=(
         "Run EXP-001 achieved a growth rate of 3.8 µm/hr at 850°C and 120 torr [EV-S-001]. "

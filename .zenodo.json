@@ -1,26 +1,26 @@
 {
   "title": "Verification-first retrieval-augmented generation for trustworthy decision support in MPCVD diamond growth",
-  "description": "Source code, evaluation data, and publication figures for the paper submitted to Digital Discovery (RSC). Includes a complete 6-stage verification-first RAG pipeline, CVD diamond evaluation question set, claim-verification benchmark fixtures, anonymised scientist evaluation scores, and scoring scripts that reproduce all reported statistics.",
+  "description": "Source code, evaluation data, synthetic sample curation pipeline, and publication figures for the paper submitted to Digital Discovery (RSC). Includes a 6-stage verification-first RAG pipeline, CVD diamond evaluation question set, 1,203 adjudicated unconstrained synthesis claims, anonymised co-author scientist evaluation scores, reproducible scoring scripts (with always-intervene baselines), live VoyageEmbedder API wrapper, pinned dependency lockfile, and 7 publication figures.",
   "creators": [
     {
       "name": "Pang, Bonnie",
-      "affiliation": "Great Lakes Crystal Technologies"
+      "affiliation": "The University of Chicago"
     },
     {
       "name": "Nakornsri, Enzo",
-      "affiliation": "Great Lakes Crystal Technologies"
-    },
-    {
-      "name": "Lew, Ken",
-      "affiliation": "Great Lakes Crystal Technologies"
+      "affiliation": "The University of Chicago"
     },
     {
       "name": "Herrera Rodriguez, Cristian",
-      "affiliation": "Great Lakes Crystal Technologies"
+      "affiliation": "Great Lakes Crystal Technologies, Inc."
     },
     {
       "name": "Tran, Thanh",
-      "affiliation": "University of Chicago"
+      "affiliation": "Great Lakes Crystal Technologies, Inc."
+    },
+    {
+      "name": "Lew, Ken",
+      "affiliation": "Great Lakes Crystal Technologies, Inc."
     }
   ],
   "keywords": [

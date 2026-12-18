@@ -1,26 +1,26 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite it using the metadata below."
 title: "Verification-first retrieval-augmented generation for trustworthy decision support in MPCVD diamond growth"
-version: 1.0.0
-date-released: "2026-09-25"
+version: 1.1.0
+date-released: "2026-12-18"
 license: MIT
 repository-code: "https://github.com/kenlew27/vf-rag-mpcvd"
 authors:
   - family-names: Pang
     given-names: Bonnie
-    affiliation: "Great Lakes Crystal Technologies"
+    affiliation: "The University of Chicago"
   - family-names: Nakornsri
     given-names: Enzo
-    affiliation: "Great Lakes Crystal Technologies"
-  - family-names: Lew
-    given-names: Ken
-    affiliation: "Great Lakes Crystal Technologies"
+    affiliation: "The University of Chicago"
   - family-names: Herrera Rodriguez
     given-names: Cristian
-    affiliation: "Great Lakes Crystal Technologies"
+    affiliation: "Great Lakes Crystal Technologies, Inc."
   - family-names: Tran
     given-names: Thanh
-    affiliation: "University of Chicago"
+    affiliation: "Great Lakes Crystal Technologies, Inc."
+  - family-names: Lew
+    given-names: Ken
+    affiliation: "Great Lakes Crystal Technologies, Inc."
 keywords:
   - retrieval-augmented generation
   - claim verification
@@ -41,12 +41,12 @@ preferred-citation:
       given-names: Bonnie
     - family-names: Nakornsri
       given-names: Enzo
-    - family-names: Lew
-      given-names: Ken
     - family-names: Herrera Rodriguez
       given-names: Cristian
     - family-names: Tran
       given-names: Thanh
+    - family-names: Lew
+      given-names: Ken
   journal: "Digital Discovery"
   publisher:
     name: "Royal Society of Chemistry"
