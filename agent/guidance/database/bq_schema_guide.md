@@ -2,7 +2,7 @@
 
 Describes the analytical schemas for the CVD diamond growth database. Maps logical views to the actual physical tables in the `projectdb` project.
 
-> **Crucial Schema Mismatches**:
+> **Key Schema Mismatches**:
 > 1. **Micro Symbol (`µ`)**: The growth rate column is named **`growth_rate_µm_hr`** (Greek micro `µ`, U+00B5), NOT `growth_rate_um_hr`.
 > 2. **Pressure Spelling Error**: Pressure columns are spelled **`pressue`** (missing the 'r'): `growth_mean_pressue`, `growth_std_pressue`.
 > 3. **Raman Quality Data**: `raman_fwhm_cm1` is **not** in BigQuery. Fall back to the LlamaParse vector store.
@@ -23,7 +23,7 @@ Describes the analytical schemas for the CVD diamond growth database. Maps logic
 
 ---
 
-## `vw_process_summary` — `warehouse.process_display` / `curated.experiment_records`
+## `vw_process_summary`: `warehouse.process_display` / `curated.experiment_records`
 
 **Use when**: Identifying runs by reactor, date window, project, sub-project, or holder ID.
 
@@ -42,7 +42,7 @@ Describes the analytical schemas for the CVD diamond growth database. Maps logic
 
 ---
 
-## `vw_growth_metrics` — `warehouse.process_display`
+## `vw_growth_metrics`: `warehouse.process_display`
 
 **Use when**: Querying growth speed, thickness yield, and dimensional parameters.
 
@@ -55,7 +55,7 @@ Describes the analytical schemas for the CVD diamond growth database. Maps logic
 
 ---
 
-## `vw_recipe_features` — `warehouse.process_metrics`
+## `vw_recipe_features`: `warehouse.process_metrics`
 
 **Use when**: Reviewing CH4, CO2, N2, H2 recipe concentrations.
 
@@ -69,7 +69,7 @@ Describes the analytical schemas for the CVD diamond growth database. Maps logic
 
 ---
 
-## `vw_process_trace_features` — `warehouse.process_metrics`
+## `vw_process_trace_features`: `warehouse.process_metrics`
 
 **Use when**: Assessing plasma stability, pressure drift, or microwave power stability.
 
@@ -86,7 +86,7 @@ Describes the analytical schemas for the CVD diamond growth database. Maps logic
 
 ---
 
-## `vw_characterization_summary` — `warehouse.process_display` + `warehouse.process_metrics`
+## `vw_characterization_summary`: `warehouse.process_display` + `warehouse.process_metrics`
 
 **Use when**: Reviewing birefringence, retardance, morphology, or defect notes.
 
@@ -96,4 +96,4 @@ Describes the analytical schemas for the CVD diamond growth database. Maps logic
 | `root_birefringence` | `root_birefringence` | `display_metrics` |
 | `morphology_label` | `morphology_label` | `process_metrics` |
 | `defect_notes` | `hm_notes` | `process_metrics` |
-| `raman_fwhm_cm1` | **N/A — not in BigQuery** | vector store |
+| `raman_fwhm_cm1` | **N/A: not in BigQuery** | vector store |

@@ -691,7 +691,7 @@ def _generate_hyde_text(primary_query: str, *, client: Any, model: str) -> str:
     prompt = (
         "Write a 2–3 sentence technical passage from a materials science paper "
         "that directly answers the following question. "
-        "Write only the passage text — no title, no citations, no explanation.\n\n"
+        "Write only the passage text: no title, no citations, no explanation.\n\n"
         f"Question: {primary_query}"
     )
     try:

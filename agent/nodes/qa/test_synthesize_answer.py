@@ -3,7 +3,7 @@
 Strategy:
 - Inject a FakeClient so no Anthropic API key is needed.
 - Build minimal AgentState fixtures to exercise each code path.
-- Every test is deterministic — no network calls, no filesystem side effects.
+- Every test is deterministic: no network calls, no filesystem side effects.
 
 Evidence ID convention: EvidenceIdMinter generates EV-L-001 for the first
 LITERATURE item, EV-D-001 for the first DOCUMENT item, EV-S-001 for STRUCTURED.
@@ -188,7 +188,7 @@ def _state_structured() -> AgentState:
 
 
 def _state_empty() -> AgentState:
-    """State with no evidence — synthesizer should abstain without calling LLM."""
+    """State with no evidence: synthesizer should abstain without calling LLM."""
     return AgentState(
         query=UserQuery(raw_text="What is the CVD growth rate?"),
         request_plan=_plan(),
@@ -367,7 +367,7 @@ class TestCitationValidation(unittest.TestCase):
 
 
 class TestJsonParsing(unittest.TestCase):
-    """Synthesizer parser robustness — it must recover from common model quirks."""
+    """Synthesizer parser robustness: it must recover from common model quirks."""
 
     def _run(self, text: str) -> dict:
         return synthesize_answer(_state_lit(), client=_Client(text), model="test")
@@ -434,7 +434,7 @@ class TestReasoningLogDoesNotCrash(unittest.TestCase):
         try:
             client = _Client(_synthesis_json())
             result = synthesize_answer(_state_lit(), client=client, model="test")
-            # If we got here, the log failure was swallowed — expected behaviour
+            # If we got here, the log failure was swallowed (expected behaviour)
             self.assertIn("final_answer", result)
         finally:
             os.environ.pop("REASONING_LOG_PATH", None)

@@ -1,0 +1,88 @@
+{
+  "description": "Aggregate-only first-pass verifier evaluation on real unconstrained conventional-RAG claims (no proprietary claim text, sample IDs, or evidence passages included).",
+  "model": "claude-haiku-4-5-20251001",
+  "thinking_budget_tokens": 2048,
+  "claims_per_fixture": 1,
+  "manifest_total_claims": 1203,
+  "evaluated_claims": 1202,
+  "schema_rejected_fail_closed": 1,
+  "schema_rejected_fixture_id": "CVD-SYN-ACT-FIX-0773",
+  "manifest_strict_counts": { "supported": 1070, "unsupported": 132, "contradicted": 1 },
+  "manifest_lenient_counts": { "supported": 1142, "unsupported": 60, "contradicted": 1 },
+  "strict_claim_level": {
+    "confusion_matrix": {
+      "supported": { "supported": 777, "unsupported": 237, "contradicted": 55 },
+      "unsupported": { "supported": 79, "unsupported": 46, "contradicted": 7 },
+      "contradicted": { "supported": 0, "unsupported": 0, "contradicted": 1 }
+    },
+    "status_accuracy": 0.6855,
+    "status_accuracy_ci95": [0.6587, 0.7111],
+    "action_accuracy": 0.6913,
+    "action_accuracy_ci95": [0.6647, 0.7168],
+    "tp": 54,
+    "fp": 292,
+    "fn": 79,
+    "tn": 777,
+    "intervention_precision": 0.1561,
+    "intervention_precision_ci95": [0.1216, 0.1981],
+    "intervention_recall": 0.406,
+    "intervention_recall_ci95": [0.3263, 0.491],
+    "intervention_f1": 0.2255,
+    "false_intervention_rate": 0.2732,
+    "false_intervention_rate_ci95": [0.2473, 0.3006],
+    "missed_violation_rate": 0.594,
+    "missed_violation_rate_ci95": [0.509, 0.6737],
+    "per_status": {
+      "supported": { "support": 1069, "precision": 0.9077, "recall": 0.7268, "f1": 0.8073 },
+      "unsupported": { "support": 132, "precision": 0.1625, "recall": 0.3485, "f1": 0.2217 },
+      "contradicted": { "support": 1, "precision": 0.0159, "recall": 1.0, "f1": 0.0312 }
+    }
+  },
+  "lenient_claim_level": {
+    "confusion_matrix": {
+      "supported": { "supported": 839, "unsupported": 245, "contradicted": 57 },
+      "unsupported": { "supported": 17, "unsupported": 38, "contradicted": 5 },
+      "contradicted": { "supported": 0, "unsupported": 0, "contradicted": 1 }
+    },
+    "action_accuracy": 0.7346,
+    "tp": 44,
+    "fp": 302,
+    "fn": 17,
+    "tn": 839,
+    "intervention_precision": 0.1272,
+    "intervention_recall": 0.7213,
+    "false_intervention_rate": 0.2647,
+    "strict_fn_leniently_supported": 62
+  },
+  "evidence_parcel_count_strict": {
+    "1_parcel": { "n": 690, "action_acc": 0.757, "tp": 18, "fp": 114, "fn": 54, "tn": 504, "fpr": 0.184, "recall": 0.25 },
+    "2_to_3_parcels": { "n": 223, "action_acc": 0.668, "tp": 20, "fp": 67, "fn": 7, "tn": 129, "fpr": 0.342, "recall": 0.741 },
+    "4_to_6_parcels": { "n": 63, "action_acc": 0.508, "tp": 6, "fp": 24, "fn": 7, "tn": 26, "fpr": 0.48, "recall": 0.462 },
+    "7_plus_parcels": { "n": 226, "action_acc": 0.566, "tp": 10, "fp": 87, "fn": 11, "tn": 118, "fpr": 0.424, "recall": 0.476 }
+  },
+  "median_lengths_words": {
+    "evidence": { "tp": 163, "fp": 342, "tn": 82, "fn": 9 },
+    "claim": { "tp": 33, "fp": 24, "tn": 13, "fn": 5 }
+  },
+  "answer_level_strict": {
+    "n_answers": 43,
+    "pre_verifier_flawed": 23,
+    "pre_verifier_flawed_ci95": [0.389, 0.675],
+    "flawed_triggered_any_intervention": 23,
+    "flawed_zero_intervention_leak": 0,
+    "flawed_zero_intervention_leak_ci95": [0.0, 0.143],
+    "flawed_caught_at_least_one_true_violation": 20,
+    "flawed_caught_at_least_one_true_violation_ci95": [0.679, 0.955],
+    "flawed_caught_all_violations": 9,
+    "flawed_caught_all_violations_ci95": [0.222, 0.592],
+    "flawed_retained_unflagged_violation": 14,
+    "flawed_retained_unflagged_violation_ci95": [0.408, 0.778],
+    "clean_answers": 20,
+    "clean_passed_zero_false_alarms": 1,
+    "clean_passed_zero_false_alarms_ci95": [0.009, 0.236],
+    "clean_with_false_intervention": 19,
+    "clean_with_false_intervention_ci95": [0.764, 0.991],
+    "all_answers_with_any_false_intervention": 41,
+    "all_answers_with_any_false_intervention_ci95": [0.845, 0.987]
+  }
+}

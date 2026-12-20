@@ -214,13 +214,13 @@ def main() -> None:
         from sample_data.curate_sample_data import main as curate_main
         curate_main()
 
-    query = "For holder H_96_n3 at 900 C, report recorded growth rate and compare against published step-height findings."
+    query = "For holder HOLDER_A at 900 C, report recorded growth rate and compare against published step-height findings."
     conn = load_sqlite(CURATED_RECORDS)
     rows, completeness = query_records(
         conn,
         ["process_id", "holder_id", "growth_temp_C", "growth_mean_pressure_torr",
          "growth_rate_µm_hr", "growth_rate_unit", "morphology"],
-        holder_id="H_96_n3",
+        holder_id="HOLDER_A",
     )
     chunks = json.loads(CURATED_CHUNKS.read_text(encoding="utf-8"))
     lit_hits = sorted(

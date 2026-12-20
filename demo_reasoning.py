@@ -88,7 +88,7 @@ print(f"\nClaims extracted: {len(units)}")
 for u in units:
     print(f"  [{u.claim_id}] ({u.origin}) cited={u.cited_evidence_ids}")
 
-# 6. Facet verifier payload (what Haiku would receive — no full answer, no query)
+# 6. Facet verifier payload (what Haiku would receive: no full answer, no query)
 payload = build_llm_check_payload(units, packet)
 print(f"\nLLM verifier payload: {len(payload)} claims to check")
 for entry in payload:

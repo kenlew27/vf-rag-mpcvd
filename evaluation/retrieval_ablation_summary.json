@@ -1,0 +1,116 @@
+{
+  "description": "Aggregate-only controlled production-corpus retrieval ablation (no proprietary chunk text or query strings included).",
+  "benchmark": "exact-chunk-ID external literature benchmark (n = 128 queries; 46 unique gold chunk IDs; 32 unique source documents)",
+  "primary_snapshot": {
+    "source": "external leaf-chunk BM25 snapshot (frozen production corpus)",
+    "n_queries": 128,
+    "n_chunks": 3526,
+    "n_docs": 32,
+    "embedding_model": "voyage-4",
+    "reranker_model": "rerank-2",
+    "rrf_weights": { "semantic": 0.7, "keyword": 0.3, "k": 60 },
+    "ci_method": "document-clustered bootstrap (10,000 resamples over 32 source documents)",
+    "methods": {
+      "bm25_repo": {
+        "recall_at_5": 0.4453,
+        "recall_at_5_doc_ci95": [0.3302, 0.5563],
+        "ndcg_at_5": 0.33,
+        "ndcg_at_5_doc_ci95": [0.2344, 0.423],
+        "hit_at_5": 0.4531,
+        "recall_at_30": 0.6602,
+        "ndcg_at_30": 0.3932,
+        "mrr_at_30": 0.315
+      },
+      "dense_voyage4": {
+        "recall_at_5": 0.4922,
+        "recall_at_5_doc_ci95": [0.3582, 0.6491],
+        "ndcg_at_5": 0.368,
+        "ndcg_at_5_doc_ci95": [0.2604, 0.492],
+        "hit_at_5": 0.5,
+        "recall_at_30": 0.7422,
+        "ndcg_at_30": 0.437,
+        "mrr_at_30": 0.3534
+      },
+      "hybrid_rrf": {
+        "recall_at_5": 0.5664,
+        "recall_at_5_doc_ci95": [0.4439, 0.6991],
+        "ndcg_at_5": 0.4019,
+        "ndcg_at_5_doc_ci95": [0.3063, 0.5099],
+        "hit_at_5": 0.5781,
+        "recall_at_30": 0.8242,
+        "ndcg_at_30": 0.4729,
+        "mrr_at_30": 0.375
+      },
+      "bm25_rerank2": {
+        "recall_at_5": 0.7266,
+        "recall_at_5_doc_ci95": [0.6208, 0.8185],
+        "ndcg_at_5": 0.6396,
+        "ndcg_at_5_doc_ci95": [0.5378, 0.7334],
+        "hit_at_5": 0.7422,
+        "recall_at_30": 0.8047,
+        "ndcg_at_30": 0.6653,
+        "mrr_at_30": 0.6288
+      },
+      "dense_rerank2": {
+        "recall_at_5": 0.7852,
+        "recall_at_5_doc_ci95": [0.7214, 0.8525],
+        "ndcg_at_5": 0.6752,
+        "ndcg_at_5_doc_ci95": [0.5929, 0.7609],
+        "hit_at_5": 0.7969,
+        "recall_at_30": 0.8984,
+        "ndcg_at_30": 0.7102,
+        "mrr_at_30": 0.6564
+      },
+      "hybrid_rrf_rerank2": {
+        "recall_at_5": 0.8008,
+        "recall_at_5_doc_ci95": [0.7113, 0.8767],
+        "ndcg_at_5": 0.695,
+        "ndcg_at_5_doc_ci95": [0.6032, 0.7816],
+        "hit_at_5": 0.8125,
+        "recall_at_30": 0.9375,
+        "ndcg_at_30": 0.7382,
+        "mrr_at_30": 0.6809
+      }
+    },
+    "paired_wilcoxon_tests": {
+      "hybrid_rrf_vs_bm25_repo": {
+        "recall_at_5": { "delta": 0.1211, "wilcoxon_p": 0.027921 },
+        "ndcg_at_5": { "delta": 0.0719, "wilcoxon_p": 0.052718 }
+      },
+      "hybrid_rrf_vs_dense_voyage4": {
+        "recall_at_5": { "delta": 0.0742, "wilcoxon_p": 0.058434 },
+        "ndcg_at_5": { "delta": 0.0339, "wilcoxon_p": 0.183754 }
+      },
+      "hybrid_rrf_rerank2_vs_hybrid_rrf": {
+        "recall_at_5": { "delta": 0.2344, "wilcoxon_p": 0.000014 },
+        "ndcg_at_5": { "delta": 0.2931, "wilcoxon_p": 0.0 }
+      },
+      "hybrid_rrf_rerank2_vs_dense_rerank2": {
+        "recall_at_5": { "delta": 0.0156, "wilcoxon_p": 0.574149 },
+        "ndcg_at_5": { "delta": 0.0198, "wilcoxon_p": 0.140194 }
+      },
+      "hybrid_rrf_rerank2_vs_bm25_rerank2": {
+        "recall_at_5": { "delta": 0.0742, "wilcoxon_p": 0.018697 },
+        "ndcg_at_5": { "delta": 0.0554, "wilcoxon_p": 0.0374 }
+      }
+    }
+  },
+  "oct5_lancedb_replication": {
+    "source": "external LanceDB leaf-chunk snapshot (3,451 chunks; BigQuery text backfill)",
+    "n_queries": 128,
+    "n_chunks": 3451,
+    "methods": {
+      "bm25_body": { "recall_at_5": 0.422, "ndcg_at_5": 0.346, "hit_at_5": 0.422, "recall_at_30": 0.664, "ndcg_at_30": 0.413, "mrr_at_30": 0.344 },
+      "bm25_repo": { "recall_at_5": 0.438, "ndcg_at_5": 0.34, "hit_at_5": 0.445, "recall_at_30": 0.691, "ndcg_at_30": 0.411, "mrr_at_30": 0.334 },
+      "dense_voyage4": { "recall_at_5": 0.492, "ndcg_at_5": 0.369, "hit_at_5": 0.5, "recall_at_30": 0.742, "ndcg_at_30": 0.439, "mrr_at_30": 0.356 },
+      "hybrid_rrf": { "recall_at_5": 0.598, "ndcg_at_5": 0.417, "hit_at_5": 0.609, "recall_at_30": 0.82, "ndcg_at_30": 0.476, "mrr_at_30": 0.379 },
+      "hybrid_rrf_rerank2": { "recall_at_5": 0.805, "ndcg_at_5": 0.699, "hit_at_5": 0.812, "recall_at_30": 0.941, "ndcg_at_30": 0.742, "mrr_at_30": 0.683 }
+    },
+    "paired_wilcoxon_tests": {
+      "hybrid_rrf_vs_bm25_repo": { "recall_at_5_delta": 0.1602, "wilcoxon_p": 0.0064 },
+      "hybrid_rrf_vs_dense_voyage4": { "recall_at_5_delta": 0.1055, "wilcoxon_p": 0.00895 },
+      "hybrid_rrf_rerank2_vs_hybrid_rrf": { "recall_at_5_delta": 0.207, "wilcoxon_p": 0.00006 },
+      "bm25_repo_vs_bm25_body": { "recall_at_5_delta": 0.0156, "wilcoxon_p": 0.4824 }
+    }
+  }
+}

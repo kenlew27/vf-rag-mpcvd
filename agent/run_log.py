@@ -153,7 +153,7 @@ def write_run_log(run_id: str, log_dir: str | None = None, error: Exception | No
             lines.append("claim assessments:")
             for assessment in assessments:
                 lines.append(
-                    f"  {assessment.get('claim_id')} — "
+                    f"  {assessment.get('claim_id')}: "
                     f"{assessment.get('status')} "
                     f"(evidence: {', '.join(assessment.get('evidence_ids', [])) or 'none'})"
                 )

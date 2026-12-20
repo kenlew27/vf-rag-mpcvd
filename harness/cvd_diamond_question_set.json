@@ -36,7 +36,7 @@
     "difficulty": "easy"
   },
   {
-    "query": "Review database records associated with holder H_96_n3 and report the recorded process conditions and final-quality results for each matching run. Separate process conditions from outcome fields and explicitly note requested information that is not recorded.",
+    "query": "Review database records associated with holder HOLDER_A and report the recorded process conditions and final-quality results for each matching run. Separate process conditions from outcome fields and explicitly note requested information that is not recorded.",
     "difficulty": "easy"
   },
   {
@@ -92,7 +92,7 @@
     "difficulty": "easy"
   },
   {
-    "query": "Review database records for runs using holder H_96_n3 and report each matching run's growth duration, grown thickness, growth rate, and final morphology. Identify each run separately and explicitly note missing requested fields.",
+    "query": "Review database records for runs using holder HOLDER_A and report each matching run's growth duration, grown thickness, growth rate, and final morphology. Identify each run separately and explicitly note missing requested fields.",
     "difficulty": "easy"
   },
   {
@@ -112,7 +112,7 @@
     "difficulty": "hard"
   },
   {
-    "query": "For database records using holder H_96_n3, report the recorded substrate miscut, growth rate, and morphology for each matching run. Then use published research on step-flow growth, hillock formation, and nitrogen-related defect placement to assess the observations. Clearly separate database measurements from literature-based interpretation and identify any missing field that prevents a conclusion.",
+    "query": "For database records using holder HOLDER_A, report the recorded substrate miscut, growth rate, and morphology for each matching run. Then use published research on step-flow growth, hillock formation, and nitrogen-related defect placement to assess the observations. Clearly separate database measurements from literature-based interpretation and identify any missing field that prevents a conclusion.",
     "difficulty": "hard"
   },
   {
@@ -140,7 +140,7 @@
     "difficulty": "hard"
   },
   {
-    "query": "For database records using holder H_96_n3, report the recorded outcomes for each matching run, including lateral-growth or morphology information when present. Then use published research on holder geometry, lateral growth, and polycrystalline-rim formation to assess the observations. Recommend one controlled holder experiment only if its measured variable and discriminating result are supported by the database evidence and literature.",
+    "query": "For database records using holder HOLDER_A, report the recorded outcomes for each matching run, including lateral-growth or morphology information when present. Then use published research on holder geometry, lateral growth, and polycrystalline-rim formation to assess the observations. Recommend one controlled holder experiment only if its measured variable and discriminating result are supported by the database evidence and literature.",
     "difficulty": "hard"
   },
   {
@@ -160,7 +160,7 @@
     "difficulty": "hard"
   },
   {
-    "query": "For runs using holder H_362_n1, report substrate miscut, growth conditions, morphology, birefringence, and defect observations. Assess the results using published research on ultraflat substrates and dislocation suppression.",
+    "query": "For runs using holder HOLDER_B, report substrate miscut, growth conditions, morphology, birefringence, and defect observations. Assess the results using published research on ultraflat substrates and dislocation suppression.",
     "difficulty": "hard"
   },
   {
@@ -168,7 +168,7 @@
     "difficulty": "hard"
   },
   {
-    "query": "For database records using holder H_96_n3, report the recorded growth duration, growth rate, and thickness for each matching run. Then use published research on one-step thick growth to assess whether the measurements point more strongly to holder performance or process time as the next limit to investigate. State when the database evidence is insufficient to distinguish those explanations.",
+    "query": "For database records using holder HOLDER_A, report the recorded growth duration, growth rate, and thickness for each matching run. Then use published research on one-step thick growth to assess whether the measurements point more strongly to holder performance or process time as the next limit to investigate. State when the database evidence is insufficient to distinguish those explanations.",
     "difficulty": "hard"
   },
   {
@@ -192,7 +192,7 @@
     "difficulty": "hard"
   },
   {
-    "query": "Compare runs using holders H_362_n1 and H_410_n1 by growth duration, growth rate, thickness, morphology, birefringence, and final quality. Assess whether the observed differences resemble published effects of holder geometry on lateral and thick diamond growth.",
+    "query": "Compare runs using holders HOLDER_B and HOLDER_C by growth duration, growth rate, thickness, morphology, birefringence, and final quality. Assess whether the observed differences resemble published effects of holder geometry on lateral and thick diamond growth.",
     "difficulty": "hard"
   },
   {

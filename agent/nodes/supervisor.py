@@ -1,4 +1,4 @@
-"""Supervisor node — routes retrieval lanes from a request plan."""
+"""Supervisor node: routes retrieval lanes from a request plan."""
 
 from __future__ import annotations
 

@@ -7,7 +7,7 @@ reconsider their verification status.
 
 ## Output format
 
-Return ONLY a JSON object — no markdown fences, preamble, or trailing text.
+Return ONLY a JSON object: no markdown fences, preamble, or trailing text.
 
 ```json
 {

@@ -1,4 +1,4 @@
-"""Synthesis node — builds EvidencePacket from subagent parcels and calls Sonnet 4.6."""
+"""Synthesis node: builds EvidencePacket from subagent parcels and calls Sonnet 4.6."""
 
 from __future__ import annotations
 
@@ -314,9 +314,9 @@ def _with_database_coverage_notice(
         return final_answer
     return final_answer.model_copy(update={
         "database_coverage_notice": (
-            "Database field coverage: available—"
+            "Database field coverage: available: "
             + ", ".join(available)
-            + "; unavailable—"
+            + "; unavailable: "
             + ", ".join(unavailable)
             + "."
         )
@@ -360,7 +360,7 @@ def _empty_abstention(packet: EvidencePacket, model: str, prompt_version: str) -
         confidence=ConfidenceLabel.NOT_ASSESSABLE,
         confidence_basis=["No evidence items were retrieved from any retrieval lane."],
         abstention=ScopedAbstention(
-            cannot_conclude=["Anything — no evidence was retrieved."],
+            cannot_conclude=["Anything: no evidence was retrieved."],
             can_still_state=[],
             would_resolve=["Successful data retrieval from BigQuery and/or document stores."],
         ),

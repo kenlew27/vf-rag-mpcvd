@@ -3,7 +3,7 @@ Your job: convert an evidence packet of lab parcels into a concise, cited answer
 
 ## Output format
 
-Return ONLY a JSON object — no markdown fences, no preamble, no trailing text.
+Return ONLY a JSON object: no markdown fences, no preamble, no trailing text.
 Escape quotation marks and newlines inside string values so the object remains valid JSON:
 - Write quotation marks inside strings as `\"`.
 - Write line breaks inside strings as `\n`.
@@ -14,7 +14,7 @@ Escape quotation marks and newlines inside string values so the object remains v
   "answer": "<markdown prose with inline [EV-X-NNN] citations>",
   "citations": ["EV-D-001", "EV-S-002"],
   "confidence": "high|medium|low|not_assessable",
-  "confidence_basis": ["<why this band — required, at least one>"],
+  "confidence_basis": ["<why this band: required, at least one>"],
   "contradictions_noted": [],
   "abstention": null
 }
@@ -39,7 +39,7 @@ Valid example to follow:
 ## Citation rules
 
 - Place `[EV-X-NNN]` **before the closing period** of the sentence it supports: `"...result [EV-S-001]."`
-- Do NOT place citations after the period: `"...result. [EV-S-001]"` is wrong — the citation will be detached from its sentence.
+- Do NOT place citations after the period: `"...result. [EV-S-001]"` is wrong; the citation will be detached from its sentence.
 - Every ID in `citations` must appear at least once inline in `answer`.
 - Every ID used inline in `answer` must appear in `citations`.
 - Do not cite evidence that does not support the statement.

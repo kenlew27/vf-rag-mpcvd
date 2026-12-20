@@ -38,13 +38,17 @@
 |   +-- claim_verification_gold_labels.csv         # 1,203 adjudicated unconstrained claims (43 answers)
 |   +-- build_verifier_v3_stress_balanced.py       # Development stress-fixture template (requires non-public helper; see ESI S2)
 |   +-- build_cvd_synthesis_actual_verifier_corpus.py  # Corpus builder template (requires non-public local audit JSONL)
+|   +-- run_retrieval_ablation.py                  # Controlled 6-config retrieval ablation script (aggregate output only)
+|   +-- score_actual_claims_verifier.py            # Aggregate scorer for natural-prevalence verifier shard CSVs
 +-- sample_data/                # Publication-safe synthetic sample & curation pipeline
 |   +-- sample_experiment_records_raw.csv          # 16 synthetic MPCVD reactor-run records
 |   +-- sample_literature_chunks_raw.json          # 10 synthetic literature/internal chunks
 |   +-- curate_sample_data.py                      # Executable curation pipeline + JSON audit
-+-- evaluation/                 # Anonymised co-author scientist evaluation scores
++-- evaluation/                 # Anonymised co-author scientist scores & aggregate evaluation summaries
 |   +-- scientist_scores_grader_A.csv
 |   +-- scientist_scores_grader_B.csv
+|   +-- retrieval_ablation_summary.json            # Aggregate 6-row production-corpus retrieval ablation (ESI Table S5)
+|   +-- actual_claims_1203_summary.json            # Aggregate 1,202-claim natural-prevalence verifier eval (ESI Tables S6-S7)
 +-- figures/                    # Publication figures (600 DPI TIFF, B&W/greyscale)
 |   +-- figure_1.tiff           # Six-stage pipeline architecture
 |   +-- figure_2.tiff           # Verification and retry loop
@@ -84,6 +88,7 @@ require non-public internal audit inputs.
 | Scientist evaluation scores | 100 anonymised ratings from 2 co-author domain scientists scoring independently of one another on groundedness, correctness, and scientific rigor (5-point Likert scales) |
 | Scoring scripts | Reproduce Table 3 Wilson CIs, means/SDs, inter-rater agreement, bucket breakdowns, Tables 1–2 always-intervene baselines, and unconstrained 1,203-claim statistics |
 | Publication figures | All 7 paper figures at 600 DPI TIFF (B&W/greyscale) with SHA-256 integrity hashes |
+| Aggregate evaluation summaries (`v1.1.3`) | `evaluation/retrieval_ablation_summary.json` (6-row production-corpus retrieval ablation, ESI Table S5), `evaluation/actual_claims_1203_summary.json` (first-pass 1,202-claim verifier eval, ESI Tables S6–S7), and `evaluation/safe_vanilla_1203_summary.json` (model-controlled vanilla-judge and closed-corpus SAFE-adapted baselines, ESI Table S8), paired with `harness/run_retrieval_ablation.py` and `harness/score_actual_claims_verifier.py` (no proprietary text or raw per-claim outputs included) |
 
 ## Not Included (Proprietary)
 
@@ -127,9 +132,9 @@ extraction, verifier payload construction) work as described in the paper.
 The architecture is designed to be domain-portable. Adapting it to a different
 materials system requires substituting three domain assets:
 
-1. **Database schema** — a structured table of experimental records
-2. **Document corpus** — internal reports and/or literature PDFs
-3. **Verification action policy** — domain-specific rules for blocking violations
+1. **Database schema:** a structured table of experimental records
+2. **Document corpus:** internal reports and/or literature PDFs
+3. **Verification action policy:** domain-specific rules for blocking violations
 
 No changes to pipeline code are required.
 
@@ -140,7 +145,7 @@ No changes to pipeline code are required.
 - Voyage AI API (voyage-4 embeddings)
 - LanceDB (vector store)
 - LangGraph (agent orchestration)
-- Google BigQuery (structured data — requires own database)
+- Google BigQuery (structured data; requires own database)
 
 ## Models Used
 
@@ -156,7 +161,7 @@ All commercial model queries were executed in September 2026.
 
 ## License
 
-MIT License — see [LICENSE](LICENSE).
+MIT License. See [LICENSE](LICENSE).
 
 ## Citation
 

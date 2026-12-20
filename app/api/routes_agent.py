@@ -1,7 +1,7 @@
 """
 app/api/routes_agent.py
 
-Agentic routes — invoke compiled LangGraph subagents.
+Agentic routes: invoke compiled LangGraph subagents.
 
 POST /agent/data-query
   Invokes the table-pulling subagent directly. Returns a database evidence parcel.

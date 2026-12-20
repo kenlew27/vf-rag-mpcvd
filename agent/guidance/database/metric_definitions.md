@@ -94,7 +94,7 @@ Definitions, optimization notes, and warnings for physical database metrics. The
 - **Definition**: Categorical classification of the diamond surface structure after growth (e.g., "monocrystalline", "polycrystalline", "rough").
 - **Scientist Says**: "morphology", "surface defects", "edge cracking"
 - **Optimization**: Target morphology is typically "monocrystalline".
-- **Caveat**: Visual morphology is a qualitative operator assessment — not a quantitative physical measurement.
+- **Caveat**: Visual morphology is a qualitative operator assessment, not a quantitative physical measurement.
 - **Tables**: `warehouse.process_metrics`
 
 ### `raman_fwhm_cm1` / `raman_peak_position_cm1`

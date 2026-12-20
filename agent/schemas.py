@@ -68,7 +68,7 @@ EVIDENCE_ID_PATTERN = re.compile(r"^EV-[STCDLM]-\d{3,}$")
 
 
 # ---------------------------------------------------------------------------
-# Evidence packet (input side — built by packet assembler, consumed by LLM)
+# Evidence packet (input side: built by packet assembler, consumed by LLM)
 # ---------------------------------------------------------------------------
 
 
@@ -78,13 +78,13 @@ class Provenance(BaseModel):
     origin_agent: str                          # e.g. "table_agent", "doc_agent_lit"
     retrieval_query: Optional[str] = None      # the subquery that surfaced it
     retriever_rank: Optional[int] = None
-    reranker_score: Optional[float] = None     # ranking signal only — never a probability
+    reranker_score: Optional[float] = None     # ranking signal only; never a probability
     source_ref: Optional[str] = None           # doc id, BQ table, GCS path, run id...
     page_or_row: Optional[str] = None          # page number, row key, chunk index
 
 
 class EvidenceItem(BaseModel):
-    """One immutable parcel. Content is extractive — no paraphrased numbers."""
+    """One immutable parcel. Content is extractive: no paraphrased numbers."""
 
     evidence_id: str = Field(
         ..., description="Stable ID, format EV-{S|T|C|D|L|M}-{seq}, e.g. EV-D-003"
@@ -146,7 +146,7 @@ class EvidencePacket(BaseModel):
     items: list[EvidenceItem] = Field(default_factory=list)
     lanes_attempted: list[str] = Field(
         default_factory=list,
-        description="Retrieval lanes the supervisor ran, incl. ones that returned nothing — needed for honest abstention",
+        description="Retrieval lanes the supervisor ran, incl. ones that returned nothing (needed for honest abstention)",
     )
     lanes_empty: list[str] = Field(default_factory=list)
     lane_failures: list[LaneFailure] = Field(default_factory=list)
@@ -374,7 +374,7 @@ class DocumentQueryPlan(_StrictPlannerModel):
 
 
 # ---------------------------------------------------------------------------
-# LLM output (what Claude returns — no metadata fields, code can't trust it)
+# LLM output (what Claude returns: no metadata fields, code can't trust it)
 # ---------------------------------------------------------------------------
 
 
@@ -395,7 +395,7 @@ class ScopedAbstention(BaseModel):
 
 class SynthesisOutput(BaseModel):
     """Exactly what the model must return (strict structured output).
-    No run_id, no prompt_version, no timestamps — code stamps those."""
+    No run_id, no prompt_version, no timestamps; code stamps those."""
 
     answer: str = Field(
         ...,
@@ -454,7 +454,7 @@ class ExecutiveSummary(BaseModel):
 
 
 # ---------------------------------------------------------------------------
-# FinalAnswer (stored / returned to frontend — SynthesisOutput + stamped metadata)
+# FinalAnswer (stored / returned to frontend: SynthesisOutput + stamped metadata)
 # ---------------------------------------------------------------------------
 
 
@@ -509,7 +509,7 @@ class FinalAnswer(BaseModel):
 
 
 class CitationCheck(BaseModel):
-    """Deterministic checks only. Entailment checking is Phase 2 — this just
+    """Deterministic checks only. Entailment checking is Phase 2; this just
     guarantees the citations are real and complete at the ID level."""
 
     all_cited_ids_exist: bool

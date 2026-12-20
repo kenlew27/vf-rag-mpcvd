@@ -7,9 +7,9 @@ Architecture:
   plan_request → supervisor (pages subagents) → synthesize_answer → verify_answer → compose_verified_answer → END
 
 Subagents:
-  build_table_agent()      — pulls structured evidence from BigQuery.
-  build_document_agent()   — retrieves scoped document context.
-  build_supervisor_agent() — plan the request → page subagents → return parcels and synthesize answer.
+  build_table_agent()     : pulls structured evidence from BigQuery.
+  build_document_agent()  : retrieves scoped document context.
+  build_supervisor_agent(): plan the request → page subagents → return parcels and synthesize answer.
 """
 
 from __future__ import annotations
@@ -48,8 +48,8 @@ def build_table_agent(
     question via Claude, queries BigQuery, and stores a structured knowledge
     parcel (evidence packet) in state.database_evidence.
 
-    client / model  — Anthropic client + model string (injected; falls back to env vars).
-    bq_client       — BigQuery client (injected for testing; ADC used if omitted).
+    client / model : Anthropic client + model string (injected; falls back to env vars).
+    bq_client      : BigQuery client (injected for testing; ADC used if omitted).
 
     Returns a compiled LangGraph runnable. Invoke with:
         result = agent.invoke({"query": {"raw_text": "your question"}})

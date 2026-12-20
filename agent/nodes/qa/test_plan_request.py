@@ -92,17 +92,17 @@ class PlanRequestTests(unittest.TestCase):
             tasks=[RequestTask.LOOKUP],
             knowledge_sources=[KnowledgeSource.STRUCTURED_DATA],
             status=RequestStatus.READY,
-            structured_data_question="Retrieve growth rate for SAMPLE_1372.",
+            structured_data_question="Retrieve growth rate for SAMPLE_A.",
         )
 
         self.assertEqual(
             plan.structured_data_question,
-            "Retrieve growth rate for SAMPLE_1372.",
+            "Retrieve growth rate for SAMPLE_A.",
         )
 
     def test_compound_sample_metric_question_uses_narrow_database_subquestion(self):
         question = (
-            "For SAMPLE_X083, is the H2N2 setting consistent with the trends in research "
+            "For SAMPLE_C, is the H2N2 setting consistent with the trends in research "
             "on nitrogen addition during high-rate homoepitaxial diamond growth?"
         )
         client = _Client({
@@ -110,7 +110,7 @@ class PlanRequestTests(unittest.TestCase):
             "knowledge_sources": ["structured_data", "external_literature"],
             "status": "ready",
             "reasons": [],
-            "structured_data_question": "Retrieve the H2N2 setting for SAMPLE_X083.",
+            "structured_data_question": "Retrieve the H2N2 setting for SAMPLE_C.",
         })
 
         result = plan_request(
@@ -121,7 +121,7 @@ class PlanRequestTests(unittest.TestCase):
 
         self.assertEqual(
             result.request_plan.structured_data_question,
-            "Retrieve the H2N2 setting for SAMPLE_X083.",
+            "Retrieve the H2N2 setting for SAMPLE_C.",
         )
         self.assertEqual(client.messages.calls[0]["messages"][0]["content"], question)
 
@@ -178,7 +178,7 @@ class PlanRequestTests(unittest.TestCase):
     def test_source_restriction_does_not_override_classifier_output(self):
         result = plan_request(
             AgentState(query=UserQuery(raw_text=(
-                "Give me everything known about sample SAMPLE_1372. I’ll compare the result myself "
+                "Give me everything known about sample SAMPLE_A. I’ll compare the result myself "
                 "later with `Man-Made_Diamonds_1955.pdf`; only use the run data for this answer."
             ))),
             client=_Client({
@@ -187,7 +187,7 @@ class PlanRequestTests(unittest.TestCase):
                 "status": "ready",
                 "reasons": [],
                 "structured_data_question": (
-                    "Give me everything known about sample SAMPLE_1372 and compare it later with "
+                    "Give me everything known about sample SAMPLE_A and compare it later with "
                     "Man-Made_Diamonds_1955.pdf."
                 ),
             }),
@@ -205,13 +205,13 @@ class PlanRequestTests(unittest.TestCase):
         )
         self.assertEqual(
             result.request_plan.structured_data_question,
-            "Give me everything known about sample SAMPLE_1372.",
+            "Give me everything known about sample SAMPLE_A.",
         )
 
     def test_APP_identifier_does_not_override_classifier_output(self):
         result = plan_request(
             AgentState(query=UserQuery(raw_text=(
-                "How do the conditions for SAMPLE_X096 compare with high-rate CVD conditions?"
+                "How do the conditions for SAMPLE_D compare with high-rate CVD conditions?"
             ))),
             client=_Client({
                 "tasks": ["lookup", "compare"],
@@ -367,9 +367,9 @@ class PlanRequestTests(unittest.TestCase):
                 "and at or above 49.",
             ),
             (
-                "For SAMPLE_X083 step 3, return start temperature, end temperature, and duration.",
+                "For SAMPLE_C step 3, return start temperature, end temperature, and duration.",
                 "Return step_3_GrowthStartTemp, step_3_GrowthEndTemp, and step_3_GrowthDur "
-                "for SAMPLE_X083.",
+                "for SAMPLE_C.",
             ),
         ]
 
@@ -418,7 +418,7 @@ class PlanRequestTests(unittest.TestCase):
 
     def test_published_research_condition_is_excluded_from_database_reference(self):
         question = (
-            "For sample SAMPLE_2338, use the database to report its recorded chamber pressure, "
+            "For sample SAMPLE_B, use the database to report its recorded chamber pressure, "
             "microwave power, growth rate, morphology, birefringence, and available surface-quality "
             "indicators. Then compare those observations with published research describing "
             "homoepitaxial diamond growth at 300 Torr. Treat the 300 Torr value as the literature "
@@ -427,7 +427,7 @@ class PlanRequestTests(unittest.TestCase):
 
         reference = database_reference_question(question)
 
-        self.assertIn("SAMPLE_2338", reference)
+        self.assertIn("SAMPLE_B", reference)
         self.assertNotIn("300", reference)
         self.assertNotIn("Then", reference)
 
@@ -483,12 +483,12 @@ class PlanRequestTests(unittest.TestCase):
 
     def test_broad_field_bundles_require_physical_column_expansion(self):
         question = (
-            "Review records for holder H_96_n3 and report the process conditions "
+            "Review records for holder HOLDER_A and report the process conditions "
             "and final-quality results."
         )
         issues = _database_handoff_issues(
             question,
-            "Return process conditions and final-quality results for holder H_96_n3.",
+            "Return process conditions and final-quality results for holder HOLDER_A.",
         )
 
         self.assertIn(
@@ -502,7 +502,7 @@ class PlanRequestTests(unittest.TestCase):
         fields = dict.fromkeys(
             aliases["process conditions"] + aliases["final-quality results"]
         )
-        expanded = f"Return {', '.join(fields)} for holder H_96_n3."
+        expanded = f"Return {', '.join(fields)} for holder HOLDER_A."
         self.assertEqual(_database_handoff_issues(question, expanded), [])
 
     def test_lossy_handoff_retries_once_and_preserves_database_intent(self):
@@ -555,7 +555,7 @@ class PlanRequestTests(unittest.TestCase):
         }
         client = _Client([payload, payload])
         result = plan_request(
-            AgentState(query=UserQuery(raw_text="Return growth rate for SAMPLE_1372.")),
+            AgentState(query=UserQuery(raw_text="Return growth rate for SAMPLE_A.")),
             client=client,
             model="claude-test",
         )
